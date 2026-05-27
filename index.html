@@ -684,6 +684,7 @@ function navTo(screen){
   if(screen==='wallet')loadWallet();
   if(screen==='score')loadMyMatches();
   if(screen==='profile'){loadProfile();checkAdminAccess()}
+  if(screen==='home')checkAdminAccess();
   if(screen==='admin')loadAdminContent();
   if(screen==='chat')loadChat();
 }
@@ -1078,12 +1079,12 @@ function switchAdminTab(tab,btn){
 
 async function checkAdminAccess(){
   const user=auth.currentUser;if(!user)return;
-  const snap=await db.ref('users/'+user.uid+'/role').once('value');
-  const isAdmin=snap.val()==='admin';
-  const item=document.getElementById('admin-menu-item');
-  if(item)item.style.display=isAdmin?'flex':'none';
-  const tb=document.getElementById('tbrole');
-  if(tb&&isAdmin)tb.textContent='🛡️ Admin';
+  const snap=await db.ref("users/"+user.uid+"/role").once("value");
+  const isAdmin=snap.val()==="admin";
+  const item=document.getElementById("admin-menu-item");
+  if(item)item.style.display=isAdmin?"flex":"none";
+  document.querySelectorAll(".tbrole").forEach(tb=>{tb.innerHTML=isAdmin?"🛡️ Admin":"⚽ Joueur"});
+  return isAdmin;
 }
 
 function loadAdminContent(){
